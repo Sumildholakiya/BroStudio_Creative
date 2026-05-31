@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>FrameCraft Agency</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Clash+Display:wght@400;500;600;700&family=Satoshi:wght@300;400;500;700&display=swap" rel="stylesheet">
+<!-- fallback if Clash Display not cached -->
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,700;0,900;1,700&family=Manrope:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css"/>
+<script src="site-config.js"></script>
+
+</head>
+<body>
+
+<div class="cursor" id="cur"></div>
+<div class="cursor-ring" id="cur-r"></div>
+
+<!-- NAV -->
+<nav id="nav">
+  <a href="#" class="logo">
+    <div class="logo-mark" id="logo-ltr"></div>
+    <span id="logo-name"></span>
+  </a>
+  <div class="nav-links" id="nl"></div>
+  <button class="theme-toggle" id="theme-btn" title="Toggle Theme">
+    <span>🌙</span>
+  </button>
+  <a class="btn-cta" id="nav-cta" href="#contact"></a>
+  <div class="hamburger" onclick="toggleNav()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-inner">
+    <div class="hero-pill"><span></span><span id="hero-lbl"></span></div>
+    <h1 class="hero-h" id="hero-h"></h1>
+    <p class="hero-body" id="hero-body"></p>
+    <div class="hero-actions">
+      <a class="btn-main" id="h-btn1" href="#contact"></a>
+      <a class="btn-ghost" id="h-btn2" href="#work"></a>
+    </div>
+    <div class="hero-stats" id="hero-stats"></div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="services-top reveal">
+    <div class="sec-label" id="svc-lbl"></div>
+    <h2 class="sec-h" id="svc-h"></h2>
+    <p class="sec-body" id="svc-body"></p>
+  </div>
+  <div class="services-grid" id="svc-grid"></div>
+</section>
+
+<!-- WORK -->
+<section id="work">
+  <div class="work-top reveal">
+    <div class="sec-label" id="work-lbl"></div>
+    <h2 class="sec-h" id="work-h"></h2>
+  </div>
+  <div class="work-grid" id="work-grid"></div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-top reveal">
+    <div class="sec-label" id="about-lbl"></div>
+    <h2 class="sec-h" id="about-h"></h2>
+    <p class="sec-body" id="about-body"></p>
+  </div>
+  <div class="team-grid" id="team-grid"></div>
+</section>
+
+<!-- PROCESS -->
+<section id="process">
+  <div class="process-top reveal">
+    <div class="sec-label" id="proc-lbl"></div>
+    <h2 class="sec-h" id="proc-h"></h2>
+  </div>
+  <div class="steps" id="steps"></div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials">
+  <div class="testi-top reveal">
+    <div class="sec-label" id="t-lbl"></div>
+    <h2 class="sec-h" id="t-h"></h2>
+  </div>
+  <div class="testi-row" id="t-row"></div>
+</section>
+
+<!-- PRICING -->
+<section id="pricing">
+  <div class="pricing-top reveal">
+    <div class="sec-label" id="p-lbl"></div>
+    <h2 class="sec-h" id="p-h"></h2>
+    <p class="sec-body" id="p-body"></p>
+  </div>
+  <div class="pricing-row" id="p-row"></div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-wrap">
+    <div class="contact-left reveal">
+      <div class="sec-label" id="c-lbl"></div>
+      <h2 class="contact-h" id="c-h"></h2>
+      <p class="contact-p" id="c-p"></p>
+      <div class="contact-details" id="c-det"></div>
+      <div class="socials" id="c-soc"></div>
+    </div>
+    <div class="contact-form reveal">
+      <form onsubmit="submitForm(event)">
+        <div class="fg-row">
+          <div class="fg">
+            <label>Your Name</label>
+            <input type="text" placeholder="Rahul Mehta" required/>
+          </div>
+          <div class="fg">
+            <label>Email Address</label>
+            <input type="email" placeholder="rahul@email.com" required/>
+          </div>
+        </div>
+        <div class="fg">
+          <label>Service Needed</label>
+          <select>
+            <option value="">Choose a service…</option>
+            <option>Web Development</option>
+            <option>Video Editing</option>
+            <option>Both (Web + Video)</option>
+          </select>
+        </div>
+        <div class="fg">
+          <label>Budget</label>
+          <select>
+            <option>Under ₹15,000</option>
+            <option>₹15,000 – ₹30,000</option>
+            <option>₹30,000 – ₹60,000</option>
+            <option>₹60,000+</option>
+          </select>
+        </div>
+        <div class="fg">
+          <label>Project Details</label>
+          <textarea placeholder="Tell us about your project, goals, and deadline…"></textarea>
+        </div>
+        <button class="btn-send" type="submit" id="send-btn">
+          <span>Send Message</span><span>→</span>
+        </button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="foot-top">
+    <div>
+      <div class="logo" style="margin-bottom:10px">
+        <div class="logo-mark" id="fl"></div>
+        <span id="fn"></span>
+      </div>
+      <p class="foot-line" id="ft-line"></p>
+    </div>
+    <div class="foot-links" id="ft-links"></div>
+  </div>
+  <div class="foot-bottom">
+    <span class="foot-copy" id="ft-copy"></span>
+    <span class="foot-right">Designed & Built with <span>♥</span> in India</span>
+  </div>
+</footer>
+
+<script>
+/* ── CONFIG → DOM ─────────────────────────────── */
+const C = SITE_CONFIG;
+
+// THEME TOGGLE
+const themeBtn = document.getElementById('theme-btn');
+const htmlEl = document.documentElement;
+const savedTheme = localStorage.getItem('theme') || 'dark';
+if(savedTheme === 'light') document.body.classList.add('light-mode'), themeBtn.innerHTML = '☀️';
+themeBtn.addEventListener('click', () => {
+  document.body.classList.toggle('light-mode');
+  const isLight = document.body.classList.contains('light-mode');
+  themeBtn.innerHTML = isLight ? '☀️' : '🌙';
+  localStorage.setItem('theme', isLight ? 'light' : 'dark');
+});
+
+// brand
+document.title = `${C.brand.name} ${C.brand.tagline}`;
+['logo-ltr','fl'].forEach(id => { const el = document.getElementById(id); if(el) el.textContent = C.brand.logo_letter; });
+['logo-name','fn'].forEach(id => { const el = document.getElementById(id); if(el) el.textContent = `${C.brand.name} ${C.brand.tagline}`; });
+
+// navbar
+const nl = document.getElementById('nl');
+C.navbar.links.forEach(l => {
+  const a = document.createElement('a'); a.href = l.href; a.textContent = l.label; nl.appendChild(a);
+});
+const nc = document.getElementById('nav-cta'); nc.textContent = C.navbar.cta_text; nc.href = C.navbar.cta_href;
+
+// hero
+document.getElementById('hero-lbl').textContent = C.hero.label;
+document.getElementById('hero-h').innerHTML = `${C.hero.headline_1}<br><em>${C.hero.headline_2}</em>`;
+document.getElementById('hero-body').textContent = C.hero.body;
+const b1 = document.getElementById('h-btn1'); b1.innerHTML = `${C.hero.btn_primary} →`; b1.href = '#contact';
+const b2 = document.getElementById('h-btn2'); b2.textContent = C.hero.btn_secondary; b2.href = '#work';
+const hs = document.getElementById('hero-stats');
+C.hero.stats.forEach(s => {
+  hs.innerHTML += `<div><div class="stat-num">${s.number}</div><div class="stat-lbl">${s.label}</div></div>`;
+});
+
+// services
+document.getElementById('svc-lbl').textContent = C.services.label;
+document.getElementById('svc-h').textContent   = C.services.headline;
+document.getElementById('svc-body').textContent = C.services.body;
+const sg = document.getElementById('svc-grid');
+[{d: C.services.web, num:'01', icon:'⬡'}, {d: C.services.video, num:'02', icon:'▶'}].forEach(({d, num, icon}) => {
+  sg.innerHTML += `
+  <div class="svc-card reveal">
+    <div class="svc-num">${num}</div>
+    <div class="svc-icon">${icon}</div>
+    <div class="svc-title">${d.title}</div>
+    <div class="svc-tagline">${d.tagline}</div>
+    <div class="svc-desc">${d.description}</div>
+    <ul class="svc-list">${d.deliverables.map(x=>`<li>${x}</li>`).join('')}</ul>
+  </div>`;
+});
+
+// work
+document.getElementById('work-lbl').textContent = C.work.label;
+document.getElementById('work-h').textContent   = C.work.headline;
+const wg = document.getElementById('work-grid');
+C.work.items.forEach(w => {
+  wg.innerHTML += `
+  <div class="work-card reveal">
+    <div class="work-bg">${w.emoji}</div>
+    <div class="work-overlay"></div>
+    <div class="work-meta">
+      <div class="work-type" style="color:${w.color}">${w.type}</div>
+      <div class="work-name">${w.name}</div>
+      <div class="work-desc">${w.desc}</div>
+    </div>
+  </div>`;
+});
+
+// about
+document.getElementById('about-lbl').textContent = C.about.label;
+document.getElementById('about-h').textContent   = C.about.headline;
+document.getElementById('about-body').textContent = C.about.body;
+const tg = document.getElementById('team-grid');
+C.about.team.forEach(member => {
+  tg.innerHTML += `
+  <div class="team-card reveal">
+    <div class="team-icon">${member.icon}</div>
+    <div class="team-avatar">${member.initial}</div>
+    <div class="team-name">${member.name}</div>
+    <div class="team-role">${member.role}</div>
+    <div class="team-bio">${member.bio}</div>
+  </div>`;
+});
+
+// process
+document.getElementById('proc-lbl').textContent = C.process.label;
+document.getElementById('proc-h').textContent   = C.process.headline;
+const st = document.getElementById('steps');
+C.process.steps.forEach(s => {
+  st.innerHTML += `
+  <div class="step reveal">
+    <div class="step-badge">${s.num}</div>
+    <div class="step-title">${s.title}</div>
+    <div class="step-desc">${s.desc}</div>
+  </div>`;
+});
+
+// testimonials
+document.getElementById('t-lbl').textContent = C.testimonials.label;
+document.getElementById('t-h').textContent   = C.testimonials.headline;
+const tr = document.getElementById('t-row');
+C.testimonials.items.forEach(t => {
+  tr.innerHTML += `
+  <div class="testi-card reveal">
+    <div class="stars">★★★★★</div>
+    <p class="testi-quote">"${t.text}"</p>
+    <div class="testi-person">
+      <div class="testi-av">${t.initial}</div>
+      <div>
+        <div class="testi-name">${t.name}</div>
+        <div class="testi-role">${t.role}</div>
+      </div>
+    </div>
+  </div>`;
+});
+
+// pricing
+document.getElementById('p-lbl').textContent  = C.pricing.label;
+document.getElementById('p-h').textContent    = C.pricing.headline;
+document.getElementById('p-body').textContent = C.pricing.body;
+const pr = document.getElementById('p-row');
+C.pricing.plans.forEach(p => {
+  pr.innerHTML += `
+  <div class="plan reveal ${p.highlight ? 'hot' : ''}">
+    ${p.highlight ? `<div class="plan-badge">✦ Most Popular</div>` : ''}
+    <div class="plan-name">${p.name}</div>
+    <div class="plan-who">${p.who}</div>
+    <div class="plan-price">${p.price}</div>
+    <div class="plan-per">/ project</div>
+    <hr/>
+    <ul class="plan-feats">${p.features.map(f=>`<li>${f}</li>`).join('')}</ul>
+    <button class="btn-plan ${p.highlight ? 'btn-plan-fill' : 'btn-plan-ol'}"
+      onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">${p.cta}</button>
+  </div>`;
+});
+
+// contact
+document.getElementById('c-lbl').textContent = C.contact.label;
+document.getElementById('c-h').innerHTML = C.contact.headline.replace('Together', '<em>Together</em>');
+document.getElementById('c-p').textContent = C.contact.body;
+document.getElementById('c-det').innerHTML = `
+  <div class="c-row"><div class="c-icon">✉</div>${C.contact.email}</div>
+  <div class="c-row"><div class="c-icon">☎</div>${C.contact.phone}</div>
+  <div class="c-row"><div class="c-icon">◎</div>${C.contact.location}</div>`;
+const soc = document.getElementById('c-soc');
+const si = {instagram:'📷', linkedin:'💼', youtube:'▶'};
+Object.entries(C.contact.socials).forEach(([k,v]) => {
+  if(v) soc.innerHTML += `<a class="soc" href="${v}" target="_blank" title="${k}">${si[k]||'🔗'}</a>`;
+});
+
+// footer
+document.getElementById('ft-line').textContent = C.footer.line;
+const fl2 = document.getElementById('ft-links');
+C.navbar.links.forEach(l => {
+  fl2.innerHTML += `<a href="${l.href}">${l.label}</a>`;
+});
+document.getElementById('ft-copy').textContent = `© ${C.brand.copyright_year} ${C.brand.name}. All rights reserved.`;
+
+/* ── SCROLL REVEAL ────────────────────────────── */
+const obs = new IntersectionObserver(e => {
+  e.forEach(x => { if(x.isIntersecting) x.target.classList.add('in'); });
+},{threshold:0.1});
+document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+
+/* ── NAV SCROLL ───────────────────────────────── */
+window.addEventListener('scroll', () => {
+  document.getElementById('nav').classList.toggle('scrolled', scrollY > 50);
+});
+
+/* ── MOBILE NAV ───────────────────────────────── */
+function toggleNav(){
+  document.getElementById('nl').classList.toggle('open');
+}
+document.querySelectorAll('#nl a').forEach(a => a.addEventListener('click', () => {
+  document.getElementById('nl').classList.remove('open');
+}));
+
+/* ── CUSTOM CURSOR ────────────────────────────── */
+const cur = document.getElementById('cur');
+const ring = document.getElementById('cur-r');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove', e => { mx=e.clientX; my=e.clientY; });
+function animCursor(){
+  rx += (mx-rx)*.15; ry += (my-ry)*.15;
+  cur.style.left = mx+'px'; cur.style.top = my+'px';
+  ring.style.left = rx+'px'; ring.style.top = ry+'px';
+  requestAnimationFrame(animCursor);
+}
+animCursor();
+
+/* ── FORM ─────────────────────────────────────── */
+function submitForm(e){
+  e.preventDefault();
+  const btn = document.getElementById('send-btn');
+  btn.innerHTML = '✓ Sent! We\'ll reply within 24hrs';
+  btn.style.background = '#22c55e';
+  setTimeout(() => {
+    btn.innerHTML = '<span>Send Message</span><span>→</span>';
+    btn.style.background = '';
+    e.target.reset();
+  }, 4000);
+}
+</script>
+</body>
+</html>
